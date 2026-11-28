@@ -7,21 +7,22 @@ import Layout from './common/Layout';
 
 
 const Home = () => {
+
     return (
+        
         <>
-           <Layout>
-               <Hero/>
-               <LatestProducts/>
-               <FeaturedProducts/>
-           </Layout>
+            <Layout>
+
+                <div className="home-page">
+
+                    <Hero/>
+                    <LatestProducts/>
+                    <FeaturedProducts/>
+
+                </div>
+              
+            </Layout>
            
-           
-            
-
-            
-
-            
-
         </>
     )
 }

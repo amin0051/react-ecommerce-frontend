@@ -1,6 +1,32 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'; 
+import { Link } from 'react-router-dom';
+import { apiUrl } from './http';
 import LogoBlack from '../../assets/images/logo-white.png'
+
 const Footer = () => {
+
+  const [ categories, setCategories ] = useState([]);
+   
+  useEffect(() => {
+
+    const fetchCategories = async () => {
+        try{
+            const res = await fetch(`${apiUrl}/get-categories`);
+
+            const result = await res.json();
+            if(result.status === 200) {
+                setCategories(result.data);
+            }
+
+        } catch (error) {
+            console.log(error);
+        }
+    };
+
+    fetchCategories();
+
+  }, []);
+
   return (
    
             <footer className='py-5 text-white'>
@@ -13,20 +39,12 @@ const Footer = () => {
                             </div>
 
                         </div>
-                        <div className='col-md-3 pb-4'>
-                           <h2 className='mb-3 pe-5'>Categories</h2>
-                           <ul>
-                            <li>
-                                <a href="">Kids</a>
-                                
-                            </li>
-                            <li>
-                                <a href="">Women</a>
-                            </li>
-                            <li>
-                                <a href="">Mens</a>
-                            </li>
-                           </ul>
+                        {/* Categories */} 
+                        <div className='col-md-3 pb-4'> 
+                            <h2 className='mb-3 pe-5'> Categories </h2> 
+                            <ul> {categories.map((category) => ( <li key={category.id}> 
+                                <Link to={`/shop?category=${category.id}`}> {category.name} </Link> </li> ))}
+                            </ul> 
                         </div>
                         <div className='col-md-3 pb-4'>
                              <h2 ClassName='mb-3 pe-5'>Quick Links</h2>
@@ -85,7 +103,7 @@ const Footer = () => {
                 </div>
                 <div className='row'>
                     <div className='col-md-12 text-center pt-3'>
-                         <p>&copy; @ 2024 All Right Reserved</p>
+                         <p>&copy; @ 2026 By Aminul Islam</p>
                     </div>
 
                 </div>

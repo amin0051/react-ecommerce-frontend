@@ -17,29 +17,52 @@ const Create = () => {
         } = useForm();
 
     const saveCategory = async (data) => {
-        setDisable(true);
-        console.log(data)
 
-         const res = await fetch(`${apiUrl}/categories`, {
+        setDisable(true);
+
+        try {
+            
+            console.log(data);
+
+            const res = await fetch(`${apiUrl}/categories`, {
                 method: 'POST',
+
                 headers: {
-                    'Content-type' : 'application/json',
-                    'Accept'  : 'application/json',
-                    'Authorization' : `Bearer ${adminToken()}`
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'Authorization': `Bearer ${adminToken()}`
                 },
+
                 body: JSON.stringify(data)
-            }).then(res => res.json())
-            .then(result => {
-                setDisable(false);
+            });
+
+            const result = await res.json();
+
+            if (result.status == 200) {
+
+                toast.success(result.message);
+
+                navigate('/admin/categories');
+
+            } else {
+
+                console.log("Something went wrong");
                 
-                if (result.status == 200) {
-                    toast.success(result.message);
-                    navigate('/admin/categories')
-                } else {
-                    console.log("Something wrong");
-                }
-             
-            })
+                toast.error(result.message);
+
+            }
+
+        } catch (error) {
+
+            console.log(error);
+
+            toast.error(error.message);
+
+        } finally {
+
+            setDisable(false);
+
+        }
     }
 
   return (
@@ -75,7 +98,7 @@ const Create = () => {
                                          })
                                       }
                                       type="text" 
-                                       className={`form-control ${errors.name && 'is-invalid'}`} 
+                                      className={`form-control ${errors.name && 'is-invalid'}`} 
                                       placeholder='Name'/>
                                         {
                                             errors.name && <p className='invalid-feedback'>{errors.name?.message}</p>
@@ -107,7 +130,13 @@ const Create = () => {
                                     </div>
                                 </div>
                             </div>
-                            <button type='submit' className='btn btn-primary mt-3'>Create</button>
+                            <button 
+                                type='submit' 
+                                 disabled={disable}
+                                className='btn btn-primary mt-3'
+                            >
+                                Create
+                            </button>
                         </form>
                    </div>
       

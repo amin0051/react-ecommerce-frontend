@@ -1,20 +1,3 @@
-// export const apiUrl = 'http://localhost:8000/api'
-
-// export const adminToken = () => {
-
-//     const   data = JSON.parse( localStorage.getItem('adminInfo'));
-//     return  data.token;
-
-// }
-
-// export const userToken = () => {
-
-//     const   data = JSON.parse( localStorage.getItem('userInfo'));
-//     return  data.token;
-
-// }
-
-
 
 
 export const apiUrl = 'http://localhost:8000/api';
@@ -45,3 +28,9 @@ export const userToken = () => {
 
 
 export const STRIPE_PUBLIC_KEY = 'pk_test_51NcoL0J01kp0algmgYNJIiL0bDcG1AGJl50qMBsQgZgZN40obUW9UCXLk3V8PYp1VNTgV0Pqvy5OrAdQeePnFXfn00EZRSYSok'
+
+// I will take this point the same points
+
+
+
+

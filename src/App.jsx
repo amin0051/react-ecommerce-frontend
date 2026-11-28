@@ -1,5 +1,10 @@
-import { useState } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+
+import { useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
+
+
+// my code up
+
 import Home from './components/Home';
 import Shop from './components/Shop';
 import Product from './components/Product';
@@ -18,6 +23,14 @@ import { default as EditBrand } from './components/admin/brand/Edit';
 import { default as ShowProducts } from './components/admin/product/Show';
 import { default as CreateProduct } from './components/admin/product/Create'
 import { default as EditProduct } from './components/admin/product/Edit';
+
+//student practice statr
+import { default as ShowStudents } from './components/admin/student/Show';
+import { default as CreateStudent } from './components/admin/student/Create';
+// student practice end
+
+
+
 import Register from './components/Register'
 import { default as UserLogin } from './components/Login'
 import Profile from './components/front/Profile';
@@ -31,10 +44,58 @@ import Shipping from './components/admin/shipping/Shipping';
 
 
 
+const PageTitle = () => {
+  const location = useLocation();
+
+   useEffect(() => {
+
+   if (location.pathname === '/') {
+      document.title = 'Online Shopping in Banglades';
+   } else if (location.pathname === '/shop') {
+      document.title = 'Shop';
+   } else if (location.pathname === '/cart') {
+      document.title = 'Cart';
+   } else if (location.pathname === '/checkout') {
+      document.title = 'Checkout';
+   } else if(location.pathname === '/account') {
+     document.title  = 'Account';
+   } else if (location.pathname === '/account/login') {
+      document.title = 'Login';
+   } else if (location.pathname === '/account/register') {
+      document.title = 'Register';
+   } else if (location.pathname === '/admin/login') {
+      document.title = 'Admin Login';
+   } else if (location.pathname === '/admin/dashboard') {
+      document.title = 'Dashboard';
+   } else if (location.pathname === '/admin/categories') {
+      document.title = 'Categories';
+   } else if (location.pathname === '/admin/brands') {
+      document.title = 'Brands';
+   } else if (location.pathname === '/admin/products') {
+      document.title = 'Products';
+   } else if (location.pathname === '/account/orders') {
+      document.title = 'Orders';
+   } else if(location.pathname === '/admin/orders') {
+      document.title = 'Orders';
+   } else if(location.pathname === '/admin/users') {
+      document.title = 'users';
+   } else {
+      document.title = 'E-commerce';
+   }
+
+   }, [location.pathname]);   
+
+  return null;
+
+};
+
 const App = () => {
   return (
     <>
       <BrowserRouter>
+
+         <PageTitle />
+
          <Routes>
            {/* User Routes  */}
            <Route path='/' element={<Home/>}/>
@@ -93,7 +154,7 @@ const App = () => {
                </AdminRequireAuth>
             }/>
 
-             <Route path='/admin/categories/create' element={
+            <Route path='/admin/categories/create' element={
                <AdminRequireAuth>
                  <CreateCategory/>
                </AdminRequireAuth>
@@ -104,6 +165,24 @@ const App = () => {
                   <EditCategory/>
                </AdminRequireAuth>
             }/>
+
+            {/* Student practice start */}
+
+            <Route path='/admin/students' element={
+               <AdminRequireAuth>
+                  <ShowStudents/>
+               </AdminRequireAuth>
+            }/>
+
+            <Route path='/admin/students/create' element={
+               <AdminRequireAuth>
+                  <CreateStudent/>
+               </AdminRequireAuth>
+            }/>
+
+            {/* Studdent practice end */}
+
+
 
             <Route path='/admin/brands' element={
                <AdminRequireAuth>

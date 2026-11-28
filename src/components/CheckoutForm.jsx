@@ -4,7 +4,7 @@ import { CardElement, useStripe, useElements} from '@stripe/react-stripe-js';
 import { useForm } from 'react-hook-form'
 import { CartContext } from './context/Cart'
 import { apiUrl, userToken } from './common/http';
-
+import { toast }  from 'react-toastify'
 const CheckoutForm = () => {
 
    const stripe = useStripe();
@@ -56,8 +56,9 @@ const CheckoutForm = () => {
    });
 
    const processOrder = async (data) => {
-      console.log(data);
+      
       setLoading(true);
+      setPaymentStatus("")
       if (paymentMethod == 'cod') {
          saveOrder(data,'not paid')
       } else {
@@ -134,6 +135,7 @@ const CheckoutForm = () => {
             shipping: shipping(),
             discount: 0,
             payment_status: paymentStatus,
+            payment_method: paymentMethod,
             status: 'pending',
             cart: cartData
          };
@@ -149,6 +151,7 @@ const CheckoutForm = () => {
          })
          .then(res => res.json())
          .then(result => {
+            setLoading(false);
             if (result.status === 200) {
                clearCart();
                toast.success(result.message || "Order placed successfully!");
@@ -406,8 +409,12 @@ const CheckoutForm = () => {
                               }
 
                          <div className='d-flex  py-3'>
-                          <button className='btn btn-primary'>Pay Now</button>
+                          <button discount={loading} className='btn btn-primary'>
+                             { loading ?  'Please wait ...' : 'Pay Now' }
+                          </button>
                          </div>
+
+                         {paymentStatus && <p className='alert alert-info mt-3'>{paymentStatus}</p>}
 
                 </div>
             

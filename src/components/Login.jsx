@@ -40,8 +40,9 @@ const Login = () => {
              if (result.status == 200) {
                 const userInfo = {
                    token: result.token,
-                   id: result.id,
-                   name: result.name
+                   id:   result.id,
+                   name: result.name,
+                   role: result.role
                 }
    
    
